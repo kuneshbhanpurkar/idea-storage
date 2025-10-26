@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Project Core | My Idea Hub</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+  <div class="site">
+    <header class="header">
+      <div class="title">Project Core</div>
+      <div class="subtitle">A simple, futuristic hub for all my project ideas.</div>
+    </header>
+
+    <div class="controls">
+      <div class="search-wrap">
+        <div class="search-icon">🔍</div>
+        <input id="searchInput" class="search-input" placeholder="Search ideas..." />
+      </div>
+      <button id="addIdeaBtn" class="btn primary">➕ Add New Idea</button>
+      <button id="themeToggleBtn" class="btn">☀️</button>
+    </div>
+
+    <main>
+      <div id="tagFilterBar" class="tag-filter-bar-container"></div>
+
+      <div id="projectsGrid" class="projects-grid"></div>
+      <div id="noResults" class="no-results" style="display:none;">No projects found.</div>
+    </main>
+  </div>
+
+  <div id="viewModalOverlay" class="modal-overlay"></div>
+
+  <div id="addModalOverlay" class="modal-overlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title">Add a New Project Idea</h3>
+        <button class="btn" id="addModalCloseBtn">✕</button>
+      </div>
+      <form id="addProjectForm">
+        <div class="modal-body">
+          <div class="form-field">
+            <label for="titleInput">Title</label>
+            <input id="titleInput" type="text" required placeholder="e.g., Personal AI Assistant" />
+          </div>
+          <div class="form-field">
+            <label for="shortInput">Short Description</label>
+            <input id="shortInput" type="text" placeholder="A quick summary for the card" />
+          </div>
+          <div class="form-field">
+            <label for="imageInput">Image URL</label>
+            <input id="imageInput" type="url" placeholder="https://example.com/image.png" />
+          </div>
+          <div class="form-field">
+            <label for="tagsInput">Tags (comma-separated)</label>
+            <input id="tagsInput" type="text" placeholder="e.g., web-app, AI, utility" />
+          </div>
+          
+          <div class="form-field">
+            <label for="goalsInput">Project Goals</label>
+            <textarea id="goalsInput" placeholder="What is the main objective?"></textarea>
+          </div>
+          <div class="form-field">
+            <label for="featuresInput">Key Features (one per line)</label>
+            <textarea id="featuresInput" placeholder="- Feature 1&#10;- Feature 2&#10;- ..."></textarea>
+          </div>
+          <div class="form-field">
+            <label for="notesInput">General Notes / Brainstorm</label>
+            <textarea id="notesInput" placeholder="Any other details, tech stack ideas, etc."></textarea>
+          </div>
+
+        </div>
+        <div class="modal-footer">
+          <button id="addModalCancelBtn" type="button" class="btn">Cancel</button>
+          <button type="submit" class="btn primary">Save Idea</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
